@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Options</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.optionsBox{
+margin-top:70px;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+width:360px;
+text-align:center;
+}
+
+.optionRow{
+margin-top:30px;
+font-size:18px;
+}
+
+/* difficulty slider container */
+
+.difficultyContainer{
+margin-top:15px;
+display:flex;
+justify-content:center;
+}
+
+/* segmented control */
+
+.segmentedControl{
+display:flex;
+background:#ccc;
+border-radius:12px;
+overflow:hidden;
+width:240px;
+}
+
+.segmentedControl button{
+flex:1;
+padding:10px 0;
+border:none;
+cursor:pointer;
+background:transparent;
+font-weight:bold;
+transition:0.3s;
+}
+
+.segmentedControl button.active{
+background:#18d2e6;
+color:#00343a;
+}
+
+/* sound toggle */
+
+.switch{
+position:relative;
+display:inline-block;
+width:50px;
+height:26px;
+margin-left:10px;
+}
+
+.switch input{
+opacity:0;
+width:0;
+height:0;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#ccc;
+transition:.3s;
+border-radius:34px;
+}
+
+.slider:before{
+position:absolute;
+content:"";
+height:20px;
+width:20px;
+left:3px;
+bottom:3px;
+background:white;
+transition:.3s;
+border-radius:50%;
+}
+
+input:checked + .slider{
+background:#18d2e6;
+}
+
+input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+/* buttons */
+
+.mainBtn{
+margin-top:15px;
+width:160px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⚙ Options</h1>
+
+<div class="optionsBox">
+
+<div class="optionRow">
+
+Difficulty
+
+<div class="difficultyContainer">
+
+<div class="segmentedControl">
+
+<button id="easyBtn" onclick="setDifficulty('easy')">Easy</button>
+<button id="mediumBtn" onclick="setDifficulty('medium')" class="active">Medium</button>
+<button id="hardBtn" onclick="setDifficulty('hard')">Hard</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="optionRow">
+
+Sound
+
+<label class="switch">
+
+<input type="checkbox" id="soundToggle">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<br>
+
+<button class="mainBtn" onclick="saveSettings()">Save</button>
+<button class="mainBtn" onclick="goMenu()">Back</button>
+
+</div>
+
+<script>
+
+let difficulty = "medium"
+
+function setDifficulty(level){
+
+difficulty = level
+
+document.getElementById("easyBtn").classList.remove("active")
+document.getElementById("mediumBtn").classList.remove("active")
+document.getElementById("hardBtn").classList.remove("active")
+
+document.getElementById(level+"Btn").classList.add("active")
+
+}
+
+function saveSettings(){
+
+let sound = document.getElementById("soundToggle").checked
+
+let settings = {
+difficulty: difficulty,
+sound: sound
+}
+
+localStorage.setItem("pingpongSettings", JSON.stringify(settings))
+
+alert("Settings saved!")
+
+}
+
+function goMenu(){
+window.location.href="index.html"
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+/* GLOBAL PAGE STYLE */
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+color:white;
+
+/* doodle background */
+
+background-color:#203a43;
+
+background-image:
+radial-gradient(#00eaff33 2px, transparent 2px),
+radial-gradient(#ffffff22 2px, transparent 2px);
+
+background-size:120px 120px, 200px 200px;
+background-position:0 0, 40px 60px;
+
+overflow-x:hidden;
+min-height:100vh;
+}
+
+
+/* TITLE */
+
+h1{
+margin-top:70px;
+font-size:60px;
+letter-spacing:2px;
+text-shadow:0 0 25px #00eaff;
+}
+
+
+/* MENU PANEL */
+
+.menu{
+margin-top:60px;
+background:rgba(255,255,255,0.08);
+padding:50px;
+border-radius:25px;
+width:320px;
+margin-left:auto;
+margin-right:auto;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:18px;
+}
+
+
+/* INPUT FIELD */
+
+input{
+width:90%;
+padding:12px;
+border:none;
+border-radius:10px;
+font-size:16px;
+text-align:center;
+background:#ffffffcc;
+}
+
+
+/* BUTTONS */
+
+button{
+display:block;
+margin:12px auto;
+padding:14px 30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+border:none;
+border-radius:12px;
+background:#18d2e6;
+color:#00343a;
+transition:0.3s;
+box-shadow:0 5px 20px rgba(0,0,0,0.4);
+width:220px;
+}
+
+
+/* BUTTON HOVER */
+
+button:hover{
+transform:scale(1.05);
+background:#00eaff;
+box-shadow:0 0 20px #00eaff;
+}
+
+
+/* BUTTON CLICK */
+
+button:active{
+transform:scale(0.96);
+}
+
+
+/* SCOREBOARD */
+
+#scoreboard{
+margin:15px;
+font-size:20px;
+}
+
+
+/* GAME CANVAS */
+
+canvas{
+background:#0b1c21;
+border:4px solid #00eaff;
+border-radius:10px;
+box-shadow:0 0 20px #00eaff;
+}
+
+
+/* TABLE (Leaderboard) */
+
+table{
+border-collapse:collapse;
+margin:auto;
+background:rgba(0,0,0,0.3);
+border-radius:10px;
+overflow:hidden;
+width:300px;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#18d2e6;
+color:#00343a;
+}
+
+tr:nth-child(even){
+background:rgba(255,255,255,0.05);
+}
+
+
+/* OPTIONS PANEL */
+
+.optionsBox{
+margin-top:70px;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+width:360px;
+margin-left:auto;
+margin-right:auto;
+text-align:center;
+}
+
+
+/* OPTION ROW */
+
+.optionRow{
+margin-top:25px;
+font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:15px;
+}
+
+
+/* SOUND SWITCH */
+
+.switch{
+position:relative;
+display:inline-block;
+width:50px;
+height:26px;
+}
+
+.switch input{
+opacity:0;
+width:0;
+height:0;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#ccc;
+transition:.3s;
+border-radius:34px;
+}
+
+.slider:before{
+position:absolute;
+content:"";
+height:20px;
+width:20px;
+left:3px;
+bottom:3px;
+background:white;
+transition:.3s;
+border-radius:50%;
+}
+
+input:checked + .slider{
+background:#18d2e6;
+}
+
+input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+
+/* OPTIONS BUTTONS */
+
+.optionsBox button{
+margin-top:15px;
+width:160px;
+}
+
+
+/* LEADERBOARD PANEL */
+
+.leaderboardBox{
+margin-top:70px;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+width:420px;
+margin-left:auto;
+margin-right:auto;
+text-align:center;
+}

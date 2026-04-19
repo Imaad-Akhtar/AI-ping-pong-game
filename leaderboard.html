@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Leaderboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* leaderboard container */
+
+.leaderboardBox{
+margin-top:70px;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+width:420px;
+text-align:center;
+}
+
+/* table */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+/* table header */
+
+th{
+background:#18d2e6;
+color:#00343a;
+padding:12px;
+font-size:16px;
+}
+
+/* table rows */
+
+td{
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+/* alternating row colors */
+
+tr:nth-child(even){
+background:rgba(255,255,255,0.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏆 Leaderboard</h1>
+
+<div class="leaderboardBox">
+
+<table id="leaderboardTable">
+
+<tr>
+<th>Rank</th>
+<th>Player</th>
+<th>Score</th>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="goMenu()">Back</button>
+
+</div>
+
+<script src="js/leaderboard.js"></script>
+
+</body>
+</html>

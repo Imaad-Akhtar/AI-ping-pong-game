@@ -1,0 +1,46 @@
+{
+  "name": "ai-pingpong-game",
+  "version": "1.0.0",
+  "description": "AI Ping Pong desktop game built with Electron",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "MIT",
+
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+
+  "build": {
+    "appId": "com.pingpong.game",
+    "productName": "AI Ping Pong",
+
+    "directories": {
+      "buildResources": "assets"
+    },
+
+    "files": [
+      "**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
+    ],
+
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Ping Pong"
+    }
+  }
+}
